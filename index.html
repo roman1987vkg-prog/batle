@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ua">
+<head>
+  <meta charset="UTF-8">
+  <title>memory</title>
+ <meta name="robots" content="noindex, nofollow">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hint {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 24px;
+      font-family: sans-serif;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.8);
+    }
+    button:hover {
+      background: rgba(255,255,255,1);
+    }
+  </style>
+</head>
+<body>
+  <video id="bgvideo" autoplay muted playsinline loop>
+    <source src="video.mp4" type="video/mp4">
+    ваш пристрій не підтримує відео.
+  </video>
+  <div id="hint" class="hint">🔊 Торкніться щоб відтворити звук </div>
+
+  <div class="controls">
+    <button id="stopBtn">⏹ Стоп</button>
+  </div>
+
+  <script>
+    const video = document.getElementById("bgvideo");
+    const hint = document.getElementById("hint");
+    const stopBtn = document.getElementById("stopBtn");
+
+    //ввімкнення звуку по першому кліку
+    document.body.addEventListener("click", () => {
+      video.muted = false;
+      video.play();
+      hint.style.display = "none";
+    }, { once: true });
+
+    // Кнопка стоп/старт
+    stopBtn.addEventListener("click", () => {
+      if (!video.paused) {
+        video.pause();
+        stopBtn.textContent = "▶️ Пуск";
+      } else {
+        video.play();
+        stopBtn.textContent = "⏹ Стоп";
+      }
+    });
+  </script>
+</body>
+</html>
